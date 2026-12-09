@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7262a49f80a601243be4c80518e56b55, type: 3}
+  m_Name: Nut
+  m_EditorClassIdentifier: MagnetMayhem.Runtime::MagnetMayhem.Gameplay.ItemDefinition
+  _prefab: {fileID: 1217874058226524933, guid: f0d14a2fde3027545886df5237e825f0, type: 3}
+  _kind: 0
+  _radius: 0.17

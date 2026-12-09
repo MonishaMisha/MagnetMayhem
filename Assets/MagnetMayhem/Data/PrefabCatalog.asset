@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 629389c007a74e9e8b41b2df21231af6, type: 3}
+  m_Name: PrefabCatalog
+  m_EditorClassIdentifier: MagnetMayhem.Runtime::MagnetMayhem.Config.PrefabCatalog
+  _ui: {fileID: 6557812149563028227, guid: d9c0a3571cd2dbb4e8566cb215383441, type: 3}
+  _camera: {fileID: 5547979058679134376, guid: bbf46e599bcee1a40828c25b9124833c, type: 3}
+  _scenery: {fileID: 1995291937808749333, guid: a11578e5eb1814646ba549b17fcd0176, type: 3}
+  _belt: {fileID: 8121007639456639425, guid: d4f5511cb0a7fbc458c82ce1b795359d, type: 3}
+  _crusher: {fileID: 3887635444874098825, guid: ceea7c7e455247a4a801537c3213df4f, type: 3}
+  _crane: {fileID: 4742241598966890367, guid: 3b5876275a23a7442b671547e1831043, type: 3}
+  _items:
+  - {fileID: 11400000, guid: d24498060b02f864496825309308b869, type: 2}
+  - {fileID: 11400000, guid: 2975833f64e941345a252212cd6e3b87, type: 2}
+  - {fileID: 11400000, guid: 5b57d67e0d9eb734c9034b8d9d210f3a, type: 2}
+  - {fileID: 11400000, guid: 29b4a4ff910ab8d4fbc2455c49ff87d5, type: 2}
+  - {fileID: 11400000, guid: d6712fcf3f5decc4e98f30f06710927a, type: 2}
+  - {fileID: 11400000, guid: 59829c4a060cea847a421b32619f3103, type: 2}
+  - {fileID: 11400000, guid: 537eb130ae8ece04fb1528f3e504a0cd, type: 2}
+  _robot: {fileID: 3306892673925475656, guid: 492c43ef72f37f74b91132b969ac90ec, type: 3}
+  _monster: {fileID: 6558558027306998613, guid: 9e27c70dde90a8e499412657082f9bf0, type: 3}
+  _floatingText: {fileID: 8092595080674885131, guid: 4f137dfb448f2db428c0b1992b7d9878, type: 3}
+  _particle: {fileID: 2450026841075519940, guid: 08b71281a07a6294bae03eac03b4f050, type: 3}
