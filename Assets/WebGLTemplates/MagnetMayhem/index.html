@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{{{ PRODUCT_NAME }}}</title>
+<!--MM_NETWORK_HEAD-->
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1e223a;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#unity-canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;outline:none;background:#1e223a}
+#mm-loader{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold 24px Arial,sans-serif;color:#fff;letter-spacing:1px}
+#mm-loader b{color:#5ae6ff}#mm-loader i{color:#ff9628;font-style:normal}
+#mm-bar{margin-top:16px;width:55%;max-width:280px;height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+#mm-fill{height:100%;width:0;background:#ffce2e;border-radius:6px;transition:width .15s}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="mm-loader"><div><b>MAGNET</b> <i>MAYHEM</i></div><div id="mm-bar"><div id="mm-fill"></div></div></div>
+<!--MM_EMBED-->
+<script>
+(function () {
+  var canvas = document.getElementById('unity-canvas');
+  var loader = document.getElementById('mm-loader');
+  var fill = document.getElementById('mm-fill');
+  var buildUrl = 'Build';
+  var config = {
+    dataUrl: buildUrl + '/{{{ DATA_FILENAME }}}',
+    frameworkUrl: buildUrl + '/{{{ FRAMEWORK_FILENAME }}}',
+    codeUrl: buildUrl + '/{{{ CODE_FILENAME }}}',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+    productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+    productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    webglContextAttributes: { preserveDrawingBuffer: false, powerPreference: 'default' },
+    showBanner: function (msg, type) { (type === 'error' ? console.error : console.warn)(msg); }
+  };
+
+  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // ---- Single-file mode: files embedded by SingleFileExporter as gzip+base64 ----
+  function b64ToBytes(b64) {
+    var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function gunzip(bytes) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('DecompressionStream not supported'));
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer();
+  }
+  function toBlobUrl(entry) {
+    var bytes = b64ToBytes(entry.b64);
+    entry.b64 = null; // free the string
+    return (entry.gz ? gunzip(bytes) : Promise.resolve(bytes)).then(function (buf) {
+      return URL.createObjectURL(new Blob([buf], { type: entry.type }));
+    });
+  }
+  function prepareEmbedded() {
+    var e = window.MM_EMBEDDED;
+    if (!e) return Promise.resolve();
+    return Promise.all([toBlobUrl(e.framework), toBlobUrl(e.code), toBlobUrl(e.data)]).then(function (urls) {
+      config.frameworkUrl = urls[0];
+      config.codeUrl = urls[1];
+      config.dataUrl = urls[2];
+      window.MM_EMBEDDED = null;
+    });
+  }
+  function ensureLoader() {
+    if (typeof createUnityInstance === 'function') return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = buildUrl + '/{{{ LOADER_FILENAME }}}';
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('Could not load the Unity loader')); };
+      document.body.appendChild(s);
+    });
+  }
+
+  // ---- MRAID: wait until the container is ready ----
+  function whenAdReady(cb) {
+    try {
+      if (typeof mraid !== 'undefined' && mraid.getState && mraid.getState() === 'loading') {
+        mraid.addEventListener('ready', cb);
+        return;
+      }
+    } catch (e) { }
+    cb();
+  }
+
+  function boot() {
+    prepareEmbedded()
+      .then(ensureLoader)
+      .then(function () {
+        return createUnityInstance(canvas, config, function (p) { fill.style.width = Math.round(p * 100) + '%'; });
+      })
+      .then(function (instance) {
+        window.unityInstance = instance;
+        loader.style.display = 'none';
+      })
+      .catch(function (err) {
+        console.error(err);
+        loader.firstChild.textContent = 'Could not start the game';
+      });
+  }
+
+  whenAdReady(boot);
+})();
+</script>
+</body>
+</html>

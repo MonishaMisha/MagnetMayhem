@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5973115119096698386
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6337875704020003491}
+  - component: {fileID: 7243077466654173328}
+  - component: {fileID: 7658966616276211606}
+  m_Layer: 5
+  m_Name: InstallButtonView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6337875704020003491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5973115119096698386}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1088808364940586720}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &7243077466654173328
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5973115119096698386}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1000
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!114 &7658966616276211606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5973115119096698386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49851a137bcc4494ab3c9a9191357520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagnetMayhem.Runtime::MagnetMayhem.UI.InstallButtonView
+  _button: {fileID: 7301050715218495519}
+--- !u!1001 &5885353103950153856
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6337875704020003491}
+    m_Modifications:
+    - target: {fileID: 3112244329930542550, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Text
+      value: INSTALL
+      objectReference: {fileID: 0}
+    - target: {fileID: 3112244329930542550, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_CharacterSize
+      value: 0.04375
+      objectReference: {fileID: 0}
+    - target: {fileID: 3818616553637986463, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: _pulse
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3818616553637986463, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: _size.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3818616553637986463, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: _size.y
+      value: 0.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 3818616553637986463, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: _priority
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388099827616516726, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0168
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388099827616516726, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0224
+      objectReference: {fileID: 0}
+    - target: {fileID: 5278295103513307372, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Name
+      value: InstallButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103019937616417962, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Text
+      value: INSTALL
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103019937616417962, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_CharacterSize
+      value: 0.04375
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7681651385748383037, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Size.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7681651385748383037, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Size.y
+      value: 0.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 7706467021547175272, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Size.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7706467021547175272, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      propertyPath: m_Size.y
+      value: 0.66
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5278295103513307372, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 31616466394897738}
+  m_SourcePrefab: {fileID: 100100000, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+--- !u!4 &1088808364940586720 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6823164572811191904, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+  m_PrefabInstance: {fileID: 5885353103950153856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1796017167144657004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5278295103513307372, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+  m_PrefabInstance: {fileID: 5885353103950153856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &31616466394897738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796017167144657004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2985b06a726b4a19b830346718264e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagnetMayhem.Runtime::MagnetMayhem.UI.UiAnchor
+  _anchor: {x: 1, y: 1}
+  _offset: {x: -1.05, y: -0.55}
+  _fitWidth: 0
+--- !u!114 &7301050715218495519 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3818616553637986463, guid: 422c5e2daf947204a9778aa763757a98, type: 3}
+  m_PrefabInstance: {fileID: 5885353103950153856}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796017167144657004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19b368e9997b415a83707ab2c5682668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagnetMayhem.Runtime::MagnetMayhem.UI.UiButton
